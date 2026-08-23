@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GitHub Repo Learning Agent</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>GitHub Repository Learning Agent</h1>
+      <p class="subtitle">3-agent system (LangGraph) &mdash; analyze, understand, and quiz yourself on any public repo.</p>
+    </header>
+
+    <section id="panel-analyze" class="panel">
+      <label for="repo-url">GitHub Repository URL</label>
+      <div class="row">
+        <input id="repo-url" type="text" placeholder="https://github.com/owner/repo" autocomplete="off">
+        <button id="btn-analyze">Analyze</button>
+      </div>
+      <p class="hint">Agent 1 clones the repo and makes one LLM call to analyze it.</p>
+      <div id="analyze-status" class="status"></div>
+    </section>
+
+    <section id="panel-result" class="panel hidden">
+      <div class="project-header">
+        <h2 id="project-name"></h2>
+        <button id="btn-reset" class="link-btn">Analyze a different repo</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="summary">Understand (Agent 2)</button>
+        <button class="tab-btn" data-tab="quiz">Quiz (Agent 3)</button>
+      </div>
+
+      <div id="tab-overview" class="tab-content active">
+        <h3>Purpose</h3>
+        <p id="ov-purpose"></p>
+        <h3>Technologies</h3>
+        <p id="ov-tech"></p>
+        <h3>Dependencies</h3>
+        <p id="ov-deps"></p>
+        <h3>Important files</h3>
+        <ul id="ov-files"></ul>
+        <h3>Directory tree</h3>
+        <pre id="ov-tree"></pre>
+      </div>
+
+      <div id="tab-summary" class="tab-content">
+        <button id="btn-summary">Generate explanation</button>
+        <div id="summary-status" class="status"></div>
+        <pre id="summary-text" class="prose"></pre>
+      </div>
+
+      <div id="tab-quiz" class="tab-content">
+        <div id="quiz-config">
+          <label>Difficulty
+            <select id="quiz-difficulty">
+              <option value="mixed">Mixed</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+          <label>Number of questions
+            <input id="quiz-num" type="number" min="1" max="20" value="5">
+          </label>
+          <button id="btn-quiz-start">Start quiz</button>
+        </div>
+        <div id="quiz-status" class="status"></div>
+
+        <div id="quiz-question" class="hidden">
+          <p class="quiz-meta"></p>
+          <p id="quiz-question-text" class="quiz-question-text"></p>
+          <div class="row">
+            <input id="quiz-answer" type="text" placeholder="Your answer" autocomplete="off">
+            <button id="btn-quiz-submit">Submit</button>
+          </div>
+          <div id="quiz-feedback"></div>
+        </div>
+
+        <div id="quiz-report" class="hidden">
+          <h3>Quiz complete</h3>
+          <p id="quiz-score"></p>
+          <h4>Strong areas</h4>
+          <ul id="quiz-strong"></ul>
+          <h4>Needs improvement</h4>
+          <ul id="quiz-weak"></ul>
+          <button id="btn-quiz-again">Take another quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

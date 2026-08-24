@@ -29,11 +29,23 @@ LLM calls against the raw repo content.
 
 ## Run
 
+Two interfaces are available, both driving the exact same LangGraph graph:
+
+**Terminal (CLI):**
 ```
 python main.py
 ```
 
-Example session:
+**Web UI (Flask):**
+```
+python app.py
+```
+Then open `http://127.0.0.1:5000`. It offers the same analyze / understand / quiz
+flow as the CLI, with an Overview tab (project purpose, files, directory tree),
+an Understand tab (Agent 2's explanation), and a Quiz tab (Agent 3, one question
+at a time with inline grading and a final score/strong-weak-areas report).
+
+Example CLI session:
 
 ```
 ============================================================
@@ -197,6 +209,9 @@ utils/
   file_filter.py    # deterministic filtering/ranking/dependency parsing
   llm.py           # LLM client construction
 main.py            # CLI entry point
+app.py             # Flask web frontend (same graph, JSON API + single-page UI)
+templates/         # web UI HTML
+static/            # web UI CSS/JS
 tests/             # pytest suite
 ```
 
@@ -210,7 +225,8 @@ python -m pytest -q
 ```
 
 Covers: GitHub URL validation, deterministic file filtering/ranking/ignoring,
-dependency-manifest parsing, quiz score/report computation, and LangGraph
+dependency-manifest parsing, quiz score/report computation, LLM client
+construction (missing key / model selection / temperature), and LangGraph
 routing (asserting Agent 1 only runs once per session, and that an Agent 1
 error short-circuits the rest of the graph).
 

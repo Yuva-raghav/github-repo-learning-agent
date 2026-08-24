@@ -8,6 +8,7 @@ adapts the existing `graph.workflow.compiled_graph`, `agents.quiz_agent`
 functions to HTTP.
 """
 
+import os
 import uuid
 
 from dotenv import load_dotenv
@@ -36,6 +37,11 @@ def get_session(session_id: str) -> dict:
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/api/health")
+def api_health():
+    return jsonify({"status": "ok", "llm_key_configured": bool(os.getenv("OPENAI_API_KEY"))})
 
 
 @app.route("/api/analyze", methods=["POST"])
